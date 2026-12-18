@@ -18,6 +18,22 @@ format. The tools that convert them from their original formats are included.
 The first use of a filter compiles it, which can take from under a second to a few minutes for the
 largest ones. NeeView caches the result, so later uses start at once.
 
+## Using the filters
+
+<img src="docs/images/ui-en.png" width="266" align="right" alt="Enhance filters in the effect panel">
+
+The filters are in the **Enhance filters** section of the effect panel.
+
+- The switch turns all enhance filters on or off; **+** adds a layer.
+- Layers run from top to bottom. The check box turns a layer on or off, and the name opens a menu to
+  pick its filter, with a submenu for each folder.
+- Pointing at a layer shows buttons to move it up or down or remove it. Below each layer, its state is
+  shown, for example whether it was applied to the current page.
+- **Refresh filter list** reads the filter folder again after you add or edit files; **Open filter
+  folder** opens it.
+
+<br clear="right">
+
 ## Where to start
 
 Times are for one page on an NVIDIA GeForce RTX 3060, 1000×1500 shown at 1440×2160.
@@ -38,16 +54,51 @@ in NeeView. The condition is not part of the compiled shaders, so the change nee
 
 Add the filters as layers in this order; the first one runs first.
 
-| Chain | Use |
-|---|---|
-| `CuNNy2/CuNNy-8x32-NVL` | Upscaling, balancing quality and speed |
-| `Anime4K/Anime4K_Restore_CNN_Soft_L` → `CuNNy2/CuNNy-4x12-NVL` | Gentle line restoration, then a fast upscale |
-| `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `CuNNy2/CuNNy-4x12-NVL` | JPEG noise removal, then a fast upscale |
-| `opencomic-ai/opencomic-ai-descreen-hard-compact-v2` | Screentone removal, without upscaling |
-| `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `opencomic-ai/opencomic-ai-upscale-2x-compact-v2` | JPEG noise removal, then a high-quality upscale; the heaviest |
+| # | Chain | Use |
+|---|---|---|
+| 1 | `CuNNy2/CuNNy-8x32-NVL` | Upscaling, balancing quality and speed |
+| 2 | `Anime4K/Anime4K_Restore_CNN_Soft_L` → `CuNNy2/CuNNy-4x12-NVL` | Colour illustrations: gentle line restoration, then a fast upscale. It tints greyscale pages |
+| 3 | `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `CuNNy2/CuNNy-4x12-NVL` | JPEG noise removal, then a fast upscale |
+| 4 | `opencomic-ai/opencomic-ai-descreen-hard-compact-v2` | Greyscale manga: screentone removal, without upscaling |
+| 5 | `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `opencomic-ai/opencomic-ai-upscale-2x-compact-v2` | JPEG noise removal, then a high-quality upscale; the heaviest |
 
 The restoration, noise and screentone removal filters run at every display size; only the upscalers wait
 for the 1.2 times.
+
+### Quality comparison
+
+Crops of the chains above at 2x, next to the plain Lanczos resize NeeView uses without enhance filters.
+Chain 4 does not upscale, so its result is resized with Lanczos afterwards. Click an image to see it at
+full size.
+
+Greyscale manga (chains 1, 3, 4 and 5):
+
+![Comparison on a manga page: face](docs/images/compare-manga-face.png)
+
+![Comparison on a manga page: eye](docs/images/compare-manga-eye.png)
+
+Colour illustration, reduced to 1062×1500 first (chains 1, 2, 3 and 5):
+
+![Comparison on a colour illustration](docs/images/compare-color.png)
+
+### Comparison with the original
+
+Each image was first reduced to half with Lanczos and saved as JPEG quality 80, like many images found
+online, then enlarged back to its original size, so the results can be compared with the original.
+Chain 4 is left out, as it does not upscale. The crops are shown at 1:1; PSNR and SSIM are measured on
+the luminance of the whole image (higher is closer to the original).
+
+Greyscale manga (chains 1, 3 and 5). Halving loses the screentone dots, which no method can bring back,
+so every score is low here.
+
+![Comparison with the original on a manga page](docs/images/gt-manga.png)
+
+Colour illustration (chains 1, 2, 3 and 5):
+
+![Comparison with the original on a colour illustration](docs/images/gt-color.png)
+
+Sample image sources: by r19, [https://www.pixiv.net/artworks/153223041](https://www.pixiv.net/artworks/153223041);
+by @Yu_C_Blossom, [https://x.com/Yu_C_Blossom/status/2049115331390816526](https://x.com/Yu_C_Blossom/status/2049115331390816526)
 
 ## Contents
 
