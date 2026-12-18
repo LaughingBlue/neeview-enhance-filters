@@ -54,9 +54,25 @@
 
 補正・ノイズ除去・網点除去のフィルターは表示サイズに関係なく動作します。1.2 倍の条件があるのは拡大フィルターだけです。
 
+### 元画像との比較
+
+画像をいったん bicubic で半分に縮小し、ネットでよく見かける画質を想定して JPEG（品質 80）で保存したうえで、元のサイズまで拡大し直して元画像と比べています。組み合わせ 4 は拡大しないため除いています。画像をクリックすると、切り出した部分が等倍で表示されます。
+
+実写の写真（`FSRCNNX/FSRCNNX`）。元画像が大きいため、先に 2000×1334 に縮小しています：
+
+![写真での元画像との比較](docs/images/gt-photo.png)
+
+白黒の漫画（組み合わせ 1、3、5）：
+
+![漫画のページでの元画像との比較](docs/images/gt-manga.png)
+
+カラーのイラスト（組み合わせ 1、2、3、5）：
+
+![カラーのイラストでの元画像との比較](docs/images/gt-color.png)
+
 ### 画質の比較
 
-上の組み合わせで 2 倍に拡大した結果を切り出し、画質向上フィルターを使わない場合（NeeView 標準の Lanczos による拡大）と並べています。組み合わせ 4 は拡大しないため、処理後に Lanczos で拡大しています。画像をクリックすると原寸で表示されます。
+上の組み合わせで 2 倍に拡大した結果を切り出し、画質向上フィルターを使わずに bicubic で拡大した場合と並べています。組み合わせ 4 は拡大しないため、処理後に bicubic で拡大しています。画像をクリックすると原寸で表示されます。
 
 白黒の漫画（組み合わせ 1、3、4、5）：
 
@@ -68,19 +84,7 @@
 
 ![カラーのイラストでの比較](docs/images/compare-color.png)
 
-### 元画像との比較
-
-画像をいったん Lanczos で半分に縮小し、ネットでよく見かける画質を想定して JPEG（品質 80）で保存したうえで、元のサイズまで拡大し直して元画像と比べています。組み合わせ 4 は拡大しないため除いています。切り出した部分は等倍で表示しています。PSNR と SSIM は画像全体の輝度で計算した値で、値が高いほど元画像に近いことを表します。
-
-白黒の漫画（組み合わせ 1、3、5）。半分に縮小した時点で網点が失われ、どの方法でも元に戻せないため、数値はどれも低めです。
-
-![漫画のページでの元画像との比較](docs/images/gt-manga.png)
-
-カラーのイラスト（組み合わせ 1、2、3、5）：
-
-![カラーのイラストでの元画像との比較](docs/images/gt-color.png)
-
-サンプル画像ソース： r19様の[https://www.pixiv.net/artworks/153223041](https://www.pixiv.net/artworks/153223041)、@Yu_C_Blossom様の[https://x.com/Yu_C_Blossom/status/2049115331390816526](https://x.com/Yu_C_Blossom/status/2049115331390816526)
+サンプル画像ソース： r19様の[https://www.pixiv.net/artworks/153223041](https://www.pixiv.net/artworks/153223041)、@Yu_C_Blossom様の[https://x.com/Yu_C_Blossom/status/2049115331390816526](https://x.com/Yu_C_Blossom/status/2049115331390816526)、写真はWilfredo Rodríguez様の[Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Autumnal_Retreat_in_Old_Quebec-_A_Canvas_of_Fading_Reds_and_Vibrant_Oranges.jpg)（CC0）
 
 ## 内容
 

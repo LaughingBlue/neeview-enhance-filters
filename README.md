@@ -65,10 +65,28 @@ Add the filters as layers in this order; the first one runs first.
 The restoration, noise and screentone removal filters run at every display size; only the upscalers wait
 for the 1.2 times.
 
+### Comparison with the original
+
+Each image was first reduced to half with bicubic and saved as JPEG quality 80, like many images found
+online, then enlarged back to its original size, so the results can be compared with the original.
+Chain 4 is left out, as it does not upscale. Click an image to see the crops at 1:1.
+
+Photo, reduced to 2000×1334 first (`FSRCNNX/FSRCNNX`):
+
+![Comparison with the original on a photo](docs/images/gt-photo.png)
+
+Greyscale manga (chains 1, 3 and 5):
+
+![Comparison with the original on a manga page](docs/images/gt-manga.png)
+
+Colour illustration (chains 1, 2, 3 and 5):
+
+![Comparison with the original on a colour illustration](docs/images/gt-color.png)
+
 ### Quality comparison
 
-Crops of the chains above at 2x, next to the plain Lanczos resize NeeView uses without enhance filters.
-Chain 4 does not upscale, so its result is resized with Lanczos afterwards. Click an image to see it at
+Crops of the chains above at 2x, next to a plain bicubic resize without enhance filters.
+Chain 4 does not upscale, so its result is resized with bicubic afterwards. Click an image to see it at
 full size.
 
 Greyscale manga (chains 1, 3, 4 and 5):
@@ -81,24 +99,9 @@ Colour illustration, reduced to 1062×1500 first (chains 1, 2, 3 and 5):
 
 ![Comparison on a colour illustration](docs/images/compare-color.png)
 
-### Comparison with the original
-
-Each image was first reduced to half with Lanczos and saved as JPEG quality 80, like many images found
-online, then enlarged back to its original size, so the results can be compared with the original.
-Chain 4 is left out, as it does not upscale. The crops are shown at 1:1; PSNR and SSIM are measured on
-the luminance of the whole image (higher is closer to the original).
-
-Greyscale manga (chains 1, 3 and 5). Halving loses the screentone dots, which no method can bring back,
-so every score is low here.
-
-![Comparison with the original on a manga page](docs/images/gt-manga.png)
-
-Colour illustration (chains 1, 2, 3 and 5):
-
-![Comparison with the original on a colour illustration](docs/images/gt-color.png)
-
 Sample image sources: by r19, [https://www.pixiv.net/artworks/153223041](https://www.pixiv.net/artworks/153223041);
-by @Yu_C_Blossom, [https://x.com/Yu_C_Blossom/status/2049115331390816526](https://x.com/Yu_C_Blossom/status/2049115331390816526)
+by @Yu_C_Blossom, [https://x.com/Yu_C_Blossom/status/2049115331390816526](https://x.com/Yu_C_Blossom/status/2049115331390816526);
+photo by Wilfredo Rodríguez, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Autumnal_Retreat_in_Old_Quebec-_A_Canvas_of_Fading_Reds_and_Vibrant_Oranges.jpg) (CC0)
 
 ## Contents
 
