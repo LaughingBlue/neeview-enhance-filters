@@ -29,7 +29,24 @@
 | 高速な拡大 | `ACNet` | 約 60 ms |
 | その中間 | `CuNNy2/CuNNy-8x32-NVL` | 約 150 ms |
 
-拡大フィルターは、ページを元のサイズの 1.2 倍を超えて表示するときだけ動作します。
+拡大フィルターは、ページを元のサイズの 1.2 倍を超えて表示するときだけ動作します。この条件は NeeView の仕様では
+なく、各拡大フィルターのファイル先頭近くにある `//!WHEN` の行によるもので、処理の負荷を考えて入れてあります。
+フィルターはテキスト ファイルなので、この行を変更または削除してから NeeView で「フィルター一覧を更新」を使えば
+反映されます。条件はコンパイルされたシェーダーには含まれないため、再コンパイルは必要ありません。
+
+### 組み合わせの例
+
+この順番でレイヤーとして追加します。先頭のフィルターから順に処理されます。
+
+| 組み合わせ | 用途 |
+|---|---|
+| `CuNNy2/CuNNy-8x32-NVL` | 拡大。画質と速度のバランス型 |
+| `Anime4K/Anime4K_Restore_CNN_Soft_L` → `CuNNy2/CuNNy-4x12-NVL` | 線を控えめに補正してから高速に拡大 |
+| `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `CuNNy2/CuNNy-4x12-NVL` | JPEG の圧縮ノイズを除去してから高速に拡大 |
+| `opencomic-ai/opencomic-ai-descreen-hard-compact-v2` | 網点の除去（拡大なし） |
+| `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `opencomic-ai/opencomic-ai-upscale-2x-compact-v2` | 圧縮ノイズを除去してから高画質に拡大。最も重い組み合わせです |
+
+補正・ノイズ除去・網点除去のフィルターは表示サイズに関係なく動作します。1.2 倍の条件があるのは拡大フィルターだけです。
 
 ## 内容
 

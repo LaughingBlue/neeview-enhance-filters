@@ -29,7 +29,25 @@ Times are for one page on an NVIDIA GeForce RTX 3060, 1000×1500 shown at 1440×
 | Fast upscaling | `ACNet` | about 60 ms |
 | Between the two | `CuNNy2/CuNNy-8x32-NVL` | about 150 ms |
 
-Upscalers run only when the page is shown at more than 1.2 times its size.
+Upscalers run only when the page is shown at more than 1.2 times its size. This condition is not a
+NeeView rule: it is the `//!WHEN` line near the top of each upscaler file, added for performance. The
+filters are plain text files, so you can change or delete that line, then use **Refresh filter list**
+in NeeView. The condition is not part of the compiled shaders, so the change needs no recompilation.
+
+### Example chains
+
+Add the filters as layers in this order; the first one runs first.
+
+| Chain | Use |
+|---|---|
+| `CuNNy2/CuNNy-8x32-NVL` | Upscaling, balancing quality and speed |
+| `Anime4K/Anime4K_Restore_CNN_Soft_L` → `CuNNy2/CuNNy-4x12-NVL` | Gentle line restoration, then a fast upscale |
+| `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `CuNNy2/CuNNy-4x12-NVL` | JPEG noise removal, then a fast upscale |
+| `opencomic-ai/opencomic-ai-descreen-hard-compact-v2` | Screentone removal, without upscaling |
+| `opencomic-ai/opencomic-ai-artifact-removal-compact-v2` → `opencomic-ai/opencomic-ai-upscale-2x-compact-v2` | JPEG noise removal, then a high-quality upscale; the heaviest |
+
+The restoration, noise and screentone removal filters run at every display size; only the upscalers wait
+for the 1.2 times.
 
 ## Contents
 
