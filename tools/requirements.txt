@@ -1,0 +1,4 @@
+numpy
+Pillow
+# Only for ncnn_reference.py (reference output of the opencomic-ai models); install with --no-deps
+ncnn==1.0.20261020

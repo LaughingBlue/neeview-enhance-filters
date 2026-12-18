@@ -1,0 +1,12 @@
+# Inputs and outputs of the tools that are not kept in the repository (see README.md)
+/original-filters/*
+!/original-filters/ported/
+/reference/
+/build/
+/neeview-enhance-filters.zip
+/.venv*/
+
+__pycache__/
+*.pyc
+tools/srcli/bin/
+tools/srcli/obj/

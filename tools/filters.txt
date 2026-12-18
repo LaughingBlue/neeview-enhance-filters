@@ -1,0 +1,104 @@
+# Files of the filters folder, made by tools\make_filter_pack.ps1.
+# One file per line: path in filters (= filter ID + extension) <- path in build (the output of convert_all.ps1).
+# A line without "<-" takes the same path. Blank lines and lines starting with # are ignored.
+
+# Anime4K (mpv GLSL) (25)
+Anime4K/Anime4K_AutoDownscalePre_x2.hlsl
+Anime4K/Anime4K_AutoDownscalePre_x4.hlsl
+Anime4K/Anime4K_Clamp_Highlights.hlsl
+# The Magpie ports of these two differ from the official files (2026-12-14 comparison): GAN_x2_S has one
+# weight with the opposite sign; Bilateral_Mean computes (int)i - KERNELHALFSIZE as uint, so only the
+# neighbours at positive offsets count.
+Anime4K/Anime4K_Denoise_Bilateral_Mean.hlsl
+Anime4K/Anime4K_Upscale_GAN_x2_S.hlsl
+Anime4K/Anime4K_Restore_CNN_L.hlsl
+Anime4K/Anime4K_Restore_CNN_M.hlsl
+Anime4K/Anime4K_Restore_CNN_S.hlsl
+Anime4K/Anime4K_Restore_CNN_Soft_L.hlsl
+Anime4K/Anime4K_Restore_CNN_Soft_M.hlsl
+Anime4K/Anime4K_Restore_CNN_Soft_S.hlsl
+Anime4K/Anime4K_Restore_CNN_Soft_UL.hlsl
+Anime4K/Anime4K_Restore_CNN_Soft_VL.hlsl
+Anime4K/Anime4K_Restore_CNN_UL.hlsl
+Anime4K/Anime4K_Restore_CNN_VL.hlsl
+Anime4K/Anime4K_Upscale_CNN_x2_L.hlsl
+Anime4K/Anime4K_Upscale_CNN_x2_M.hlsl
+Anime4K/Anime4K_Upscale_CNN_x2_S.hlsl
+Anime4K/Anime4K_Upscale_CNN_x2_UL.hlsl
+Anime4K/Anime4K_Upscale_CNN_x2_VL.hlsl
+Anime4K/Anime4K_Upscale_Denoise_CNN_x2_L.hlsl
+Anime4K/Anime4K_Upscale_Denoise_CNN_x2_M.hlsl
+Anime4K/Anime4K_Upscale_Denoise_CNN_x2_S.hlsl
+Anime4K/Anime4K_Upscale_Denoise_CNN_x2_UL.hlsl
+Anime4K/Anime4K_Upscale_Denoise_CNN_x2_VL.hlsl
+
+# GPU resamplers, written directly in NeeView format (4, plus their shared include)
+GPU_Bicubic.hlsl
+GPU_Bilinear.hlsl
+GPU_Lanczos.hlsl
+GPU_Nearest.hlsl
+GPU_Resample.hlsli
+
+# Magpie (44)
+ACNet.hlsl <- Magpie/ACNet.hlsl
+Ani4Kv2_ArtCNN_C4F32_i2.hlsl <- Magpie/Ani4Kv2_ArtCNN_C4F32_i2.hlsl
+Anime4K/Anime4K_Denoise_Bilateral_Median.hlsl <- Magpie/Anime4K/Anime4K_Denoise_Bilateral_Median.hlsl
+Anime4K/Anime4K_Denoise_Bilateral_Mode.hlsl <- Magpie/Anime4K/Anime4K_Denoise_Bilateral_Mode.hlsl
+Anime4K/Anime4K_Thin_HQ.hlsl <- Magpie/Anime4K/Anime4K_Thin_HQ.hlsl
+Anime4K/Anime4K_Upscale_GAN_x2_M.hlsl <- Magpie/Anime4K/Anime4K_Upscale_GAN_x2_M.hlsl
+Anime4K/Anime4K_Upscale_GAN_x3_L.hlsl <- Magpie/Anime4K/Anime4K_Upscale_GAN_x3_L.hlsl
+CAS/CAS.hlsl <- Magpie/CAS/CAS.hlsl
+CAS/CAS_Scaling.hlsl <- Magpie/CAS/CAS_Scaling.hlsl
+CuNNy2/CuNNy-3x12-NVL.hlsl <- Magpie/CuNNy2/CuNNy-3x12-NVL.hlsl
+CuNNy2/CuNNy-4x12-NVL.hlsl <- Magpie/CuNNy2/CuNNy-4x12-NVL.hlsl
+CuNNy2/CuNNy-4x16-NVL.hlsl <- Magpie/CuNNy2/CuNNy-4x16-NVL.hlsl
+CuNNy2/CuNNy-4x24-NVL.hlsl <- Magpie/CuNNy2/CuNNy-4x24-NVL.hlsl
+CuNNy2/CuNNy-4x32-NVL.hlsl <- Magpie/CuNNy2/CuNNy-4x32-NVL.hlsl
+CuNNy2/CuNNy-8x32-NVL.hlsl <- Magpie/CuNNy2/CuNNy-8x32-NVL.hlsl
+CuNNy2/CuNNy-faster-NVL.hlsl <- Magpie/CuNNy2/CuNNy-faster-NVL.hlsl
+CuNNy2/CuNNy-fast-NVL.hlsl <- Magpie/CuNNy2/CuNNy-fast-NVL.hlsl
+CuNNy2/CuNNy-veryfast-NVL.hlsl <- Magpie/CuNNy2/CuNNy-veryfast-NVL.hlsl
+Deband.hlsl <- Magpie/Deband.hlsl
+FSR/FSR_EASU.hlsl <- Magpie/FSR/FSR_EASU.hlsl
+FSR/FSR_RCAS.hlsl <- Magpie/FSR/FSR_RCAS.hlsl
+FSRCNNX/FSRCNNX.hlsl <- Magpie/FSRCNNX/FSRCNNX.hlsl
+FSRCNNX/FSRCNNX_LineArt.hlsl <- Magpie/FSRCNNX/FSRCNNX_LineArt.hlsl
+ImageAdjustment.hlsl <- Magpie/ImageAdjustment.hlsl
+Jinc.hlsl <- Magpie/Jinc.hlsl
+NIS/NIS_Scaler.hlsli <- Magpie/NIS/NIS_Scaler.hlsli
+NIS/NVSharpen.hlsl <- Magpie/NIS/NVSharpen.hlsl
+NNEDI3/NNEDI3_nns32_win8x4.hlsl <- Magpie/NNEDI3/NNEDI3_nns32_win8x4.hlsl
+NNEDI3/NNEDI3_nns64_win8x4.hlsl <- Magpie/NNEDI3/NNEDI3_nns64_win8x4.hlsl
+NNEDI3/prescalers.hlsli <- Magpie/NNEDI3/prescalers.hlsli
+Pixel Art/MMPX.hlsl <- Magpie/Pixel Art/MMPX.hlsl
+Pixel Art/SharpBilinear.hlsl <- Magpie/Pixel Art/SharpBilinear.hlsl
+SGSR.hlsl <- Magpie/SGSR.hlsl
+Sharpen/AdaptiveSharpen.hlsl <- Magpie/Sharpen/AdaptiveSharpen.hlsl
+Sharpen/FineSharp.hlsl <- Magpie/Sharpen/FineSharp.hlsl
+Sharpen/LCAS.hlsl <- Magpie/Sharpen/LCAS.hlsl
+Sharpen/LumaSharpen.hlsl <- Magpie/Sharpen/LumaSharpen.hlsl
+SSimDownscaler.hlsl <- Magpie/SSimDownscaler.hlsl
+xBRZ/xBRZ_2x.hlsl <- Magpie/xBRZ/xBRZ_2x.hlsl
+xBRZ/xBRZ_3x.hlsl <- Magpie/xBRZ/xBRZ_3x.hlsl
+xBRZ/xBRZ_4x.hlsl <- Magpie/xBRZ/xBRZ_4x.hlsl
+xBRZ/xBRZ_5x.hlsl <- Magpie/xBRZ/xBRZ_5x.hlsl
+xBRZ/xBRZ_6x.hlsl <- Magpie/xBRZ/xBRZ_6x.hlsl
+xBRZ/xBRZ_Freescale.hlsl <- Magpie/xBRZ/xBRZ_Freescale.hlsl
+
+# opencomic-ai (16)
+opencomic-ai/opencomic-ai-artifact-removal-balanced-v3-ps.hlsl
+opencomic-ai/opencomic-ai-artifact-removal-compact.hlsl
+opencomic-ai/opencomic-ai-artifact-removal-compact-v2.hlsl
+opencomic-ai/opencomic-ai-artifact-removal-fast-v3.hlsl
+opencomic-ai/opencomic-ai-descreen-hard-compact.hlsl
+opencomic-ai/opencomic-ai-descreen-hard-compact-v2.hlsl
+opencomic-ai/opencomic-ai-descreen-hard-fast-v3-256.hlsl
+opencomic-ai/opencomic-ai-upscale-2x-compact.hlsl
+opencomic-ai/opencomic-ai-upscale-2x-compact-v2.hlsl
+opencomic-ai/opencomic-ai-upscale-2x-fast-v3.hlsl
+opencomic-ai/opencomic-ai-upscale-3x-compact.hlsl
+opencomic-ai/opencomic-ai-upscale-3x-compact-v2.hlsl
+opencomic-ai/opencomic-ai-upscale-3x-fast-v3.hlsl
+opencomic-ai/opencomic-ai-upscale-4x-compact.hlsl
+opencomic-ai/opencomic-ai-upscale-4x-compact-v2.hlsl
+opencomic-ai/opencomic-ai-upscale-4x-fast-v3.hlsl
